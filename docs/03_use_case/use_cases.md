@@ -63,15 +63,3 @@
   4. App menampilkan tugas tersebut, urut dari tenggat terdekat
 - **Wrong input:**
   - Tidak ada tugas yang cocok: app menampilkan "Tidak ada tugas dalam 7 hari ke depan"
-
-## UC6: Load Saved Tasks
-- **Actor:** User
-- **Requirement:** R6
-- **Main steps:**
-  1. User membuka app
-  2. App membaca file penyimpanan
-  3. App memuat semua tugas yang tersimpan
-  4. App menampilkan "N tugas dimuat"
-- **Wrong input:**
-  - File belum ada: app membuat daftar tugas kosong
-  - File rusak: app menampilkan "File tugas rusak, mulai dengan daftar kosong"
