@@ -1,0 +1,51 @@
+# Design: KuliahTodo
+
+## Commands
+
+| Command | What it does | Example | Use Case |
+|---------|--------------|---------|----------|
+| `add <mata_kuliah> <YYYY-MM-DD> <HH:MM> <judul>` | Tambah tugas baru | `add PBO 2026-12-15 23:59 Tugas 1` | UC1 |
+| `list` | Tampilkan semua tugas, urut dari tenggat terdekat | `list` | UC2 |
+| `done <judul>` | Tandai tugas selesai | `done Tugas 1` | UC3 |
+| `delete <judul>` | Hapus tugas | `delete Tugas 1` | UC4 |
+| `upcoming` | Tampilkan tugas belum selesai dengan tenggat dalam 7 hari ke depan | `upcoming` | UC5 |
+| `exit` | Tutup app | `exit` | - |
+
+Catatan format:
+- Nama mata kuliah ditulis satu kata (misalnya `PBO`, `Kalkulus`).
+- Judul adalah semua teks setelah jam, jadi boleh mengandung spasi.
+- Judul tidak boleh kembar. Huruf besar/kecil dibedakan, jadi `tugas1` dan `Tugas1` dianggap berbeda.
+
+## Data Storage
+
+Data disimpan dalam file JSON `tasks.json`. File disimpan otomatis setiap kali tugas ditambah, ditandai selesai, atau dihapus, dan dimuat saat app dibuka (R6).
+
+```json
+[
+  {"title": "Tugas 1", "course": "PBO", "due": "2026-12-15 23:59", "done": false},
+  {"title": "Laporan Praktikum", "course": "Fisika", "due": "2026-12-18 08:00", "done": true}
+]
+```
+
+| Field | Tipe | Keterangan |
+|-------|------|------------|
+| `title` | string | Judul tugas, unik, tidak boleh kosong |
+| `course` | string | Nama mata kuliah, tidak boleh kosong |
+| `due` | string | Tenggat dengan format `YYYY-MM-DD HH:MM` |
+| `done` | boolean | `false` saat tugas dibuat, `true` setelah `done` |
+
+Nomor tugas di `list` tidak disimpan, hanya dihitung dari urutan tampilan.
+
+## Code Structure
+
+| Function | Job | Req |
+|----------|-----|-----|
+| `load_tasks()` | Baca `tasks.json` saat app dibuka. File belum ada: daftar kosong. File rusak: tampilkan peringatan, daftar kosong | R6 |
+| `save_tasks()` | Tulis daftar tugas ke `tasks.json` | R6 |
+| `parse_due()` | Periksa tanggal dan jam, ubah jadi waktu tenggat. Salah format: tampilkan pesan error | R1 |
+| `add_task()` | Periksa input, cek judul belum dipakai, tambah tugas, simpan | R1, R6 |
+| `list_tasks()` | Urutkan tugas dari tenggat terdekat, lalu tampilkan | R2 |
+| `mark_done()` | Cari tugas dengan judul sama persis, tandai selesai, simpan | R3, R6 |
+| `delete_task()` | Cari tugas dengan judul sama persis, hapus, simpan | R4, R6 |
+| `upcoming_tasks()` | Pilih tugas belum selesai dengan tenggat dari sekarang sampai 7 hari ke depan, urut dari terdekat | R5 |
+| `main()` | Jalankan loop perintah, baca input, panggil function yang sesuai | - |
