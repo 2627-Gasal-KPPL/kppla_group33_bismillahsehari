@@ -1,7 +1,7 @@
 """KuliahTodo: pencatat tugas dan tenggat untuk mahasiswa."""
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 TASKS_FILE = Path(__file__).parent / "tasks.json"
@@ -9,7 +9,7 @@ DATE_FORMAT = "%Y-%m-%d"
 TIME_FORMAT = "%H:%M"
 DUE_FORMAT = f"{DATE_FORMAT} {TIME_FORMAT}"
 ADD_USAGE = "add <mata_kuliah> <YYYY-MM-DD> <HH:MM> <judul>"
-COMMANDS_NOT_READY = ("list", "done", "delete", "upcoming")
+UPCOMING_DAYS = 7
 
 
 def save_tasks(tasks):
@@ -80,6 +80,90 @@ def add_task(tasks, args):
     print(f"Tugas ditambahkan: {title} ({course}, {date_text} {time_text})")
 
 
+def get_due(task):
+    return datetime.strptime(task["due"], DUE_FORMAT)
+
+
+def find_task(tasks, title):
+    """Return tugas dengan judul sama persis, atau None setelah mencetak pesan error."""
+    if not title:
+        print("Judul tidak boleh kosong")
+        return None
+    for task in tasks:
+        if task["title"] == title:
+            return task
+    print("Tugas tidak ditemukan")
+    return None
+
+
+def format_task(number, task):
+    status = "selesai" if task["done"] else "belum"
+    return f"{number}. {task['title']} | {task['course']} | {task['due']} | {status}"
+
+
+def show_tasks(tasks):
+    """Cetak tugas, urut dari tenggat terdekat."""
+    for number, task in enumerate(sorted(tasks, key=get_due), start=1):
+        print(format_task(number, task))
+
+
+def list_tasks(tasks):
+    if not tasks:
+        print("Belum ada tugas")
+        return
+    show_tasks(tasks)
+
+
+def mark_done(tasks, title):
+    task = find_task(tasks, title)
+    if task is None:
+        return
+    task["done"] = True
+    save_tasks(tasks)
+    print(f"Tugas '{title}' selesai")
+
+
+def delete_task(tasks, title):
+    task = find_task(tasks, title)
+    if task is None:
+        return
+    tasks.remove(task)
+    save_tasks(tasks)
+    print(f"Tugas '{title}' dihapus")
+
+
+def upcoming_tasks(tasks):
+    now = datetime.now()
+    deadline_limit = now + timedelta(days=UPCOMING_DAYS)
+    upcoming = [
+        task for task in tasks
+        if not task["done"] and now <= get_due(task) <= deadline_limit
+    ]
+    if not upcoming:
+        print(f"Tidak ada tugas dalam {UPCOMING_DAYS} hari ke depan")
+        return
+    show_tasks(upcoming)
+
+
+def run_command(tasks, command, args):
+    """Jalankan satu perintah. Return False jika app harus berhenti."""
+    if command == "exit":
+        return False
+    elif command == "add":
+        add_task(tasks, args)
+    elif command == "list":
+        list_tasks(tasks)
+    elif command == "done":
+        mark_done(tasks, args)
+    elif command == "delete":
+        delete_task(tasks, args)
+    elif command == "upcoming":
+        upcoming_tasks(tasks)
+    elif command:
+        print(f"Perintah '{command}' tidak dikenal")
+    return True
+
+
 def main():
     tasks = load_tasks()
     while True:
@@ -88,15 +172,8 @@ def main():
         except (EOFError, KeyboardInterrupt):
             break
         command, _, args = line.partition(" ")
-
-        if command == "exit":
+        if not run_command(tasks, command, args.strip()):
             break
-        elif command == "add":
-            add_task(tasks, args.strip())
-        elif command in COMMANDS_NOT_READY:
-            print(f"Perintah '{command}' belum tersedia")
-        elif command:
-            print(f"Perintah '{command}' tidak dikenal")
     print("Bye!")
 
 

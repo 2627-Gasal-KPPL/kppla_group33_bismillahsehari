@@ -53,7 +53,7 @@ Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`).
 | `main()` | Jalankan loop perintah, baca input, panggil function yang sesuai | - |
 | `parse_text()` | Helper parse_due(): ubah teks menjadi waktu, menolak format yang tidak persis (misalnya 2026-2-3). Salah format: tidak ada hasil (None), tanpa mencetak pesan | R1 |
 | `get_due()` | Helper: ubah teks tenggat sebuah tugas menjadi waktu, dipakai untuk mengurutkan dan membandingkan | R2, R5 |
-| `find_task()` | Helper: cari tugas dengan judul sama persis. Judul kosong atau tidak ditemukan: tampilkan pesan error, tidak ada hasil (None) | R3, R4 |
+| `find_task()` | Helper: cari tugas dengan judul sama persis. Judul kosong atau tidak ditemukan: tampilkan pesan error, tidak ada hasil (None). berfungsi untuk mark_done() dan delete_task() | R3, R4 |
 | `format_task()` | Helper: ubah satu tugas menjadi satu baris teks (nomor, judul, mata kuliah, tenggat, status) | R2, R5 |
 | `show_tasks()` | Helper: urutkan tugas dari tenggat terdekat, lalu tampilkan satu baris per tugas | R2, R5 |
 | `run_command()` | Helper main(): jalankan satu perintah dan panggil function yang sesuai. Perintah tidak dikenal: tampilkan pesan. Return False jika app harus berhenti | - |
