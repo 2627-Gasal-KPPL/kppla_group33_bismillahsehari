@@ -38,6 +38,8 @@ Nomor tugas di `list` tidak disimpan, hanya dihitung dari urutan tampilan.
 
 ## Code Structure
 
+Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`).
+
 | Function | Job | Req |
 |----------|-----|-----|
 | `load_tasks()` | Baca `tasks.json` saat app dibuka. File belum ada: daftar kosong. File rusak: tampilkan peringatan, daftar kosong | R6 |
