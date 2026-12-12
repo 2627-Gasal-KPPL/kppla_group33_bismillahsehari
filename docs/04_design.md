@@ -44,10 +44,11 @@ Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`).
 |----------|-----|-----|
 | `load_tasks()` | Baca `tasks.json` saat app dibuka. File belum ada: daftar kosong. File rusak: tampilkan peringatan, daftar kosong | R6 |
 | `save_tasks()` | Tulis daftar tugas ke `tasks.json` | R6 |
-| `parse_due()` | Periksa tanggal dan jam, ubah jadi waktu tenggat. Salah format: tampilkan pesan error | R1 |
+| `parse_due()` | Periksa tanggal dan jam lewat parse_text(), ubah jadi waktu tenggat. Salah format: tampilkan pesan error, tidak ada hasil (None) | R1 |
 | `add_task()` | Periksa input, cek judul belum dipakai, tambah tugas, simpan | R1, R6 |
 | `list_tasks()` | Urutkan tugas dari tenggat terdekat, lalu tampilkan | R2 |
 | `mark_done()` | Cari tugas dengan judul sama persis, tandai selesai, simpan | R3, R6 |
 | `delete_task()` | Cari tugas dengan judul sama persis, hapus, simpan | R4, R6 |
 | `upcoming_tasks()` | Pilih tugas belum selesai dengan tenggat dari sekarang sampai 7 hari ke depan, urut dari terdekat | R5 |
 | `main()` | Jalankan loop perintah, baca input, panggil function yang sesuai | - |
+| `parse_text()` | Helper parse_due(): ubah teks menjadi waktu, menolak format yang tidak persis (misalnya 2026-2-3). Salah format: tidak ada hasil (None), tanpa mencetak pesan | R1 |
